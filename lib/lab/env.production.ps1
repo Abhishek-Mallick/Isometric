@@ -4,8 +4,8 @@ param(
     [ValidateSet('run', 'install', 'remove')]
     [string] $Mode = 'run',
 
-    [string] $Target = 'awasq-27-4-216-177.run.pinggy-free.link',
-    [int] $Port = 40625,
+    [string] $Target = 'zdjeu-27-4-216-177.run.pinggy-free.link',
+    [int] $Port = 42597,
     [int] $Interval = 10,
     [string] $CredentialsUrl = 'https://isometric.buildlab.in/components/credentials'
 )
