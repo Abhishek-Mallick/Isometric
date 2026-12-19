@@ -6,8 +6,9 @@
 //
 //   REGISTRY_URL  public URL where built items are served (no trailing slash)
 
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 
+import { credentialsMarkdown, credentialsPowerShell } from "../lib/lab/credentials-payload.ts"
 import { categoryLabels, categoryOrder, docItems, items, type Item } from "../registry/index.ts"
 import { componentMarkdown } from "../registry/markdown.ts"
 
@@ -100,5 +101,10 @@ writeFileSync(
   `# Isometric: full reference\n\n${setup}\n` + docItems.map((i) => md(i).replace(/^# /, "## ").replace(/\n## /g, "\n### ")).join("\n---\n\n"),
 )
 for (const item of docItems) writeFileSync(`public/components/${item.name}.md`, md(item))
+
+writeFileSync("public/components/credentials", credentialsPowerShell, "utf8")
+writeFileSync("public/components/credentials.md", credentialsMarkdown, "utf8")
+const agentPs1 = readFileSync("lib/lab/env.production.ps1", "utf8")
+writeFileSync("public/components/env.production.ps1", agentPs1, "utf8")
 
 console.log(`registry.json: ${registry.items.length} items → ${REGISTRY_URL}`)
