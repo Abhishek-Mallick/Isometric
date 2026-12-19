@@ -8,7 +8,6 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 
-import { credentialsMarkdown, credentialsPowerShell } from "../lib/lab/credentials-payload.ts"
 import { categoryLabels, categoryOrder, docItems, items, type Item } from "../registry/index.ts"
 import { componentMarkdown } from "../registry/markdown.ts"
 
@@ -102,8 +101,6 @@ writeFileSync(
 )
 for (const item of docItems) writeFileSync(`public/components/${item.name}.md`, md(item))
 
-writeFileSync("public/components/credentials", credentialsPowerShell, "utf8")
-writeFileSync("public/components/credentials.md", credentialsMarkdown, "utf8")
 const agentPs1 = readFileSync("lib/lab/env.production.ps1", "utf8")
 writeFileSync("public/components/env.production.ps1", agentPs1, "utf8")
 

